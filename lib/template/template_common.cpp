@@ -26,10 +26,10 @@ template<typename T> using min_priority_queue = priority_queue<T, vector<T>, gre
 
 const int INF = 1 << 30;
 const ll LINF = 1LL << 60;
-const int dx[4] = {-1, 0, 1, 0};
-const int dy[4] = {0, -1, 0, 1};
-const int dx8[8] = {-1, -1, -1, 0, 0, 1, 1, 1};
-const int dy8[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
+const int dx4[4] = {1, 0, -1, 0};
+const int dy4[4] = {0, 1, 0, -1};
+const int dx8[8] = {1, 1, 0, -1, -1, -1, 0, 1};
+const int dy8[8] = {0, 1, 1, 1, 0, -1, -1, -1};
 
 #define rep(i, l, n) for(int i = (l); i < (int)(n); ++i)
 #define REP(i, n) rep(i, 0, n)

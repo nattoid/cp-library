@@ -78,6 +78,13 @@ struct Comb {
         return fac[n] * invfac[n - r];
     }
 
+    T P_large(int n, int r) {
+        if (r < 0 || n < r) return 0;
+        T res = 1;
+        for (int i = 0; i < r; i++) res = res * T(n - i);
+        return res;
+    }
+
     T fact(int n) {
         if (n < 0) return 0;
         extend(n);

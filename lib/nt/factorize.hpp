@@ -157,8 +157,6 @@ retry:
     }
 }
 
-// factorize, divisors_from_factors, divisors, phi
-// は変更なしのため省略せずそのまま維持
 inline std::vector<std::pair<ll, int>> factorize(ll n) {
     std::vector<std::pair<ll, int>> res;
     if (n <= 1) return res;
