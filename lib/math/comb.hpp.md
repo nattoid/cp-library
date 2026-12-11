@@ -42,23 +42,25 @@ data:
     \            res = res * C(ni, ri);\r\n            n /= p;\r\n            r /=\
     \ p;\r\n        }\r\n        return res;\r\n    }\r\n\r\n    T P(int n, int r)\
     \ {\r\n        if (r < 0 || n < r) return 0;\r\n        extend(n);\r\n       \
-    \ return fac[n] * invfac[n - r];\r\n    }\r\n\r\n    T fact(int n) {\r\n     \
-    \   if (n < 0) return 0;\r\n        extend(n);\r\n        return fac[n];\r\n \
-    \   }\r\n\r\n    T finv(int n) {\r\n        if (n < 0) return 0;\r\n        extend(n);\r\
-    \n        return invfac[n];\r\n    }\r\n\r\n    T inv(int n) {\r\n        if (n\
-    \ < 0) return -inv(-n);\r\n        extend(n);\r\n        return invs[n];\r\n \
-    \   }\r\n\r\n    T S2_single(int n, int k) {\r\n        if (k < 0 || n < k) return\
-    \ 0;\r\n        T res = 0;\r\n        for (int i = 0; i <= k; i++) {\r\n     \
-    \       T x = i;\r\n            res = C(k, i) * x.pow(n) - res;\r\n        }\r\
-    \n        return res * finv(k);\r\n    }\r\n\r\n    T H(int n, int r) {\r\n  \
-    \      if (n < 0 || r < 0) return 0;\r\n        return r == 0 ? 1 : C(n + r -\
-    \ 1, r);\r\n    }\r\n\r\n    template <typename I>\r\n    T multinomial(const\
-    \ std::vector<I>& r) {\r\n        static_assert(std::is_integral<I>::value ==\
-    \ true);\r\n        int n = 0;\r\n        for (auto& x : r) {\r\n            if\
-    \ (x < 0) return 0;\r\n            n += x;\r\n        }\r\n        T res = fact(n);\r\
-    \n        for (auto& x : r) res *= finv(x);\r\n        return res;\r\n    }\r\n\
-    \r\n    template <typename I>\r\n    T operator()(const std::vector<I>& r) {\r\
-    \n        return multinomial(r);\r\n    }\r\n};\n"
+    \ return fac[n] * invfac[n - r];\r\n    }\r\n\r\n    T P_large(int n, int r) {\r\
+    \n        if (r < 0 || n < r) return 0;\r\n        T res = 1;\r\n        for (int\
+    \ i = 0; i < r; i++) res = res * T(n - i);\r\n        return res;\r\n    }\r\n\
+    \r\n    T fact(int n) {\r\n        if (n < 0) return 0;\r\n        extend(n);\r\
+    \n        return fac[n];\r\n    }\r\n\r\n    T finv(int n) {\r\n        if (n\
+    \ < 0) return 0;\r\n        extend(n);\r\n        return invfac[n];\r\n    }\r\
+    \n\r\n    T inv(int n) {\r\n        if (n < 0) return -inv(-n);\r\n        extend(n);\r\
+    \n        return invs[n];\r\n    }\r\n\r\n    T S2_single(int n, int k) {\r\n\
+    \        if (k < 0 || n < k) return 0;\r\n        T res = 0;\r\n        for (int\
+    \ i = 0; i <= k; i++) {\r\n            T x = i;\r\n            res = C(k, i) *\
+    \ x.pow(n) - res;\r\n        }\r\n        return res * finv(k);\r\n    }\r\n\r\
+    \n    T H(int n, int r) {\r\n        if (n < 0 || r < 0) return 0;\r\n       \
+    \ return r == 0 ? 1 : C(n + r - 1, r);\r\n    }\r\n\r\n    template <typename\
+    \ I>\r\n    T multinomial(const std::vector<I>& r) {\r\n        static_assert(std::is_integral<I>::value\
+    \ == true);\r\n        int n = 0;\r\n        for (auto& x : r) {\r\n         \
+    \   if (x < 0) return 0;\r\n            n += x;\r\n        }\r\n        T res\
+    \ = fact(n);\r\n        for (auto& x : r) res *= finv(x);\r\n        return res;\r\
+    \n    }\r\n\r\n    template <typename I>\r\n    T operator()(const std::vector<I>&\
+    \ r) {\r\n        return multinomial(r);\r\n    }\r\n};\n"
   code: "#pragma once\r\n#include <algorithm>\r\n#include <cassert>\r\n#include <type_traits>\r\
     \n#include <vector>\r\n\r\ntemplate <class T>\r\nstruct Comb {\r\n    std::vector<T>\
     \ fac, invfac, invs;\r\n\r\n    Comb(int MAX = 0) {\r\n        assert(T::mod()\
@@ -86,18 +88,20 @@ data:
     \ return 0;\r\n            res = res * C(ni, ri);\r\n            n /= p;\r\n \
     \           r /= p;\r\n        }\r\n        return res;\r\n    }\r\n\r\n    T\
     \ P(int n, int r) {\r\n        if (r < 0 || n < r) return 0;\r\n        extend(n);\r\
-    \n        return fac[n] * invfac[n - r];\r\n    }\r\n\r\n    T fact(int n) {\r\
-    \n        if (n < 0) return 0;\r\n        extend(n);\r\n        return fac[n];\r\
-    \n    }\r\n\r\n    T finv(int n) {\r\n        if (n < 0) return 0;\r\n       \
-    \ extend(n);\r\n        return invfac[n];\r\n    }\r\n\r\n    T inv(int n) {\r\
-    \n        if (n < 0) return -inv(-n);\r\n        extend(n);\r\n        return\
-    \ invs[n];\r\n    }\r\n\r\n    T S2_single(int n, int k) {\r\n        if (k <\
-    \ 0 || n < k) return 0;\r\n        T res = 0;\r\n        for (int i = 0; i <=\
-    \ k; i++) {\r\n            T x = i;\r\n            res = C(k, i) * x.pow(n) -\
-    \ res;\r\n        }\r\n        return res * finv(k);\r\n    }\r\n\r\n    T H(int\
-    \ n, int r) {\r\n        if (n < 0 || r < 0) return 0;\r\n        return r ==\
-    \ 0 ? 1 : C(n + r - 1, r);\r\n    }\r\n\r\n    template <typename I>\r\n    T\
-    \ multinomial(const std::vector<I>& r) {\r\n        static_assert(std::is_integral<I>::value\
+    \n        return fac[n] * invfac[n - r];\r\n    }\r\n\r\n    T P_large(int n,\
+    \ int r) {\r\n        if (r < 0 || n < r) return 0;\r\n        T res = 1;\r\n\
+    \        for (int i = 0; i < r; i++) res = res * T(n - i);\r\n        return res;\r\
+    \n    }\r\n\r\n    T fact(int n) {\r\n        if (n < 0) return 0;\r\n       \
+    \ extend(n);\r\n        return fac[n];\r\n    }\r\n\r\n    T finv(int n) {\r\n\
+    \        if (n < 0) return 0;\r\n        extend(n);\r\n        return invfac[n];\r\
+    \n    }\r\n\r\n    T inv(int n) {\r\n        if (n < 0) return -inv(-n);\r\n \
+    \       extend(n);\r\n        return invs[n];\r\n    }\r\n\r\n    T S2_single(int\
+    \ n, int k) {\r\n        if (k < 0 || n < k) return 0;\r\n        T res = 0;\r\
+    \n        for (int i = 0; i <= k; i++) {\r\n            T x = i;\r\n         \
+    \   res = C(k, i) * x.pow(n) - res;\r\n        }\r\n        return res * finv(k);\r\
+    \n    }\r\n\r\n    T H(int n, int r) {\r\n        if (n < 0 || r < 0) return 0;\r\
+    \n        return r == 0 ? 1 : C(n + r - 1, r);\r\n    }\r\n\r\n    template <typename\
+    \ I>\r\n    T multinomial(const std::vector<I>& r) {\r\n        static_assert(std::is_integral<I>::value\
     \ == true);\r\n        int n = 0;\r\n        for (auto& x : r) {\r\n         \
     \   if (x < 0) return 0;\r\n            n += x;\r\n        }\r\n        T res\
     \ = fact(n);\r\n        for (auto& x : r) res *= finv(x);\r\n        return res;\r\
@@ -109,7 +113,7 @@ data:
   requiredBy:
   - lib/fps/lagrange-interpolation-point.hpp
   - lib/fps/taylor-shift.hpp
-  timestamp: '2026-10-17 10:16:40+09:00'
+  timestamp: '2026-12-11 16:08:25+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: lib/math/comb.hpp

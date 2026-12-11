@@ -129,8 +129,11 @@ data:
   - name: lib/set-function
     pages:
     - icon: ':warning:'
+      path: lib/set-function/subset-convolution.hpp
+      title: Subset Convolution
+    - icon: ':warning:'
       path: lib/set-function/zeta-mobius-transform.hpp
-      title: Zeta Transform / Moebius Transform
+      title: lib/set-function/zeta-mobius-transform.hpp
   - name: lib/template
     pages:
     - icon: ':warning:'

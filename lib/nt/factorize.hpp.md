@@ -147,9 +147,7 @@ data:
     \    do {\n                    z = m.fma(z, z, C);\n                    g = gcd_stein(n,\
     \ x - z);\n                } while (g == 1);\n            }\n            if (g\
     \ != n) return g;\n\n            Z1 += 2;\n            Z2 += 2;\n            goto\
-    \ retry;\n        }\n    }\n}\n\n// factorize, divisors_from_factors, divisors,\
-    \ phi\n// \u306F\u5909\u66F4\u306A\u3057\u306E\u305F\u3081\u7701\u7565\u305B\u305A\
-    \u305D\u306E\u307E\u307E\u7DAD\u6301\ninline std::vector<std::pair<ll, int>> factorize(ll\
+    \ retry;\n        }\n    }\n}\n\ninline std::vector<std::pair<ll, int>> factorize(ll\
     \ n) {\n    std::vector<std::pair<ll, int>> res;\n    if (n <= 1) return res;\n\
     \n    int cnt2 = __builtin_ctzll(n);\n    if (cnt2 > 0) {\n        res.emplace_back(2,\
     \ cnt2);\n        n >>= cnt2;\n    }\n    if (n == 1) return res;\n\n    std::vector<ll>\
@@ -229,9 +227,7 @@ data:
     \                do {\n                    z = m.fma(z, z, C);\n             \
     \       g = gcd_stein(n, x - z);\n                } while (g == 1);\n        \
     \    }\n            if (g != n) return g;\n\n            Z1 += 2;\n          \
-    \  Z2 += 2;\n            goto retry;\n        }\n    }\n}\n\n// factorize, divisors_from_factors,\
-    \ divisors, phi\n// \u306F\u5909\u66F4\u306A\u3057\u306E\u305F\u3081\u7701\u7565\
-    \u305B\u305A\u305D\u306E\u307E\u307E\u7DAD\u6301\ninline std::vector<std::pair<ll,\
+    \  Z2 += 2;\n            goto retry;\n        }\n    }\n}\n\ninline std::vector<std::pair<ll,\
     \ int>> factorize(ll n) {\n    std::vector<std::pair<ll, int>> res;\n    if (n\
     \ <= 1) return res;\n\n    int cnt2 = __builtin_ctzll(n);\n    if (cnt2 > 0) {\n\
     \        res.emplace_back(2, cnt2);\n        n >>= cnt2;\n    }\n    if (n ==\
@@ -263,12 +259,12 @@ data:
   path: lib/nt/factorize.hpp
   requiredBy:
   - lib/nt/primitive_root.hpp
-  timestamp: '2026-10-25 18:55:57+09:00'
+  timestamp: '2026-12-11 16:08:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/nt/primitive_root.test.cpp
   - verify/nt/factorize.test.cpp
   - verify/nt/primality_test.test.cpp
-  - verify/nt/primitive_root.test.cpp
 documentation_of: lib/nt/factorize.hpp
 layout: document
 ---

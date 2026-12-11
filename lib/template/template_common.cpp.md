@@ -17,9 +17,9 @@ data:
     \ vvl = vector<vl>;\nusing vvvl = vector<vvl>;\ntemplate<typename T> using vc=vector<T>;\n\
     template<typename T> using vvc=vc<vc<T>>;\ntemplate<typename T> using vvvc=vvc<vc<T>>;\n\
     template<typename T> using min_priority_queue = priority_queue<T, vector<T>, greater<T>>;\n\
-    \nconst int INF = 1 << 30;\nconst ll LINF = 1LL << 60;\nconst int dx[4] = {-1,\
-    \ 0, 1, 0};\nconst int dy[4] = {0, -1, 0, 1};\nconst int dx8[8] = {-1, -1, -1,\
-    \ 0, 0, 1, 1, 1};\nconst int dy8[8] = {-1, 0, 1, -1, 1, -1, 0, 1};\n\n#define\
+    \nconst int INF = 1 << 30;\nconst ll LINF = 1LL << 60;\nconst int dx4[4] = {1,\
+    \ 0, -1, 0};\nconst int dy4[4] = {0, 1, 0, -1};\nconst int dx8[8] = {1, 1, 0,\
+    \ -1, -1, -1, 0, 1};\nconst int dy8[8] = {0, 1, 1, 1, 0, -1, -1, -1};\n\n#define\
     \ rep(i, l, n) for(int i = (l); i < (int)(n); ++i)\n#define REP(i, n) rep(i, 0,\
     \ n)\n#define repe(i, l, n) for(int i = (l); i <= (int)(n); i++)\n#define per(i,\
     \ n, l) for(int i = (n); i > (int)(l); i--)\n#define pb push_back\n#define eb\
@@ -83,9 +83,9 @@ data:
     \ vvvl = vector<vvl>;\ntemplate<typename T> using vc=vector<T>;\ntemplate<typename\
     \ T> using vvc=vc<vc<T>>;\ntemplate<typename T> using vvvc=vvc<vc<T>>;\ntemplate<typename\
     \ T> using min_priority_queue = priority_queue<T, vector<T>, greater<T>>;\n\n\
-    const int INF = 1 << 30;\nconst ll LINF = 1LL << 60;\nconst int dx[4] = {-1, 0,\
-    \ 1, 0};\nconst int dy[4] = {0, -1, 0, 1};\nconst int dx8[8] = {-1, -1, -1, 0,\
-    \ 0, 1, 1, 1};\nconst int dy8[8] = {-1, 0, 1, -1, 1, -1, 0, 1};\n\n#define rep(i,\
+    const int INF = 1 << 30;\nconst ll LINF = 1LL << 60;\nconst int dx4[4] = {1, 0,\
+    \ -1, 0};\nconst int dy4[4] = {0, 1, 0, -1};\nconst int dx8[8] = {1, 1, 0, -1,\
+    \ -1, -1, 0, 1};\nconst int dy8[8] = {0, 1, 1, 1, 0, -1, -1, -1};\n\n#define rep(i,\
     \ l, n) for(int i = (l); i < (int)(n); ++i)\n#define REP(i, n) rep(i, 0, n)\n\
     #define repe(i, l, n) for(int i = (l); i <= (int)(n); i++)\n#define per(i, n,\
     \ l) for(int i = (n); i > (int)(l); i--)\n#define pb push_back\n#define eb emplace_back\n\
@@ -144,7 +144,7 @@ data:
   isVerificationFile: false
   path: lib/template/template_common.cpp
   requiredBy: []
-  timestamp: '2026-10-31 20:37:09+09:00'
+  timestamp: '2026-12-11 16:08:25+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: lib/template/template_common.cpp
