@@ -8,7 +8,10 @@ data:
   - icon: ':warning:'
     path: lib/math/comb.hpp
     title: lib/math/comb.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: lib/set-function/polynomial-composite-set-power-series.hpp
+    title: "\u96C6\u5408\u51AA\u7D1A\u6570\u306E\u5408\u6210"
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -162,7 +165,8 @@ data:
   - lib/fps/formal-power-series.hpp
   isVerificationFile: false
   path: lib/fps/taylor-shift.hpp
-  requiredBy: []
+  requiredBy:
+  - lib/set-function/polynomial-composite-set-power-series.hpp
   timestamp: '2026-12-11 16:08:25+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

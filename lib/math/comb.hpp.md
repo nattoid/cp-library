@@ -8,6 +8,9 @@ data:
   - icon: ':warning:'
     path: lib/fps/taylor-shift.hpp
     title: "\u5E73\u884C\u79FB\u52D5"
+  - icon: ':warning:'
+    path: lib/set-function/polynomial-composite-set-power-series.hpp
+    title: "\u96C6\u5408\u51AA\u7D1A\u6570\u306E\u5408\u6210"
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -113,6 +116,7 @@ data:
   requiredBy:
   - lib/fps/lagrange-interpolation-point.hpp
   - lib/fps/taylor-shift.hpp
+  - lib/set-function/polynomial-composite-set-power-series.hpp
   timestamp: '2026-12-11 16:08:25+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -129,8 +129,20 @@ data:
   - name: lib/set-function
     pages:
     - icon: ':warning:'
-      path: lib/set-function/subset-convolution.hpp
-      title: Subset Convolution
+      path: lib/set-function/and-or-convolution.hpp
+      title: lib/set-function/and-or-convolution.hpp
+    - icon: ':warning:'
+      path: lib/set-function/exp-of-set-power-series.hpp
+      title: "\u96C6\u5408\u51AA\u7D1A\u6570\u306E exp"
+    - icon: ':warning:'
+      path: lib/set-function/polynomial-composite-set-power-series.hpp
+      title: "\u96C6\u5408\u51AA\u7D1A\u6570\u306E\u5408\u6210"
+    - icon: ':warning:'
+      path: lib/set-function/set-power-series.hpp
+      title: lib/set-function/set-power-series.hpp
+    - icon: ':warning:'
+      path: lib/set-function/walsh-hadamard-transform.hpp
+      title: lib/set-function/walsh-hadamard-transform.hpp
     - icon: ':warning:'
       path: lib/set-function/zeta-mobius-transform.hpp
       title: lib/set-function/zeta-mobius-transform.hpp
