@@ -6,7 +6,7 @@ using namespace std;
 using namespace atcoder;
 
 
-
+// === BEGIN_TEMPLATE ===
 using ll = long long;
 using uint = unsigned int;
 using pi = pair<int, int>;

@@ -6,7 +6,7 @@
 template <typename T, typename Op = std::plus<T>>
 void superset_zeta_transform(std::vector<T>& f, Op op = Op{}) {
     int n = f.size();
-    assert((n & (n - 1)) == 0);
+    assert(n > 0 && (n & (n - 1)) == 0);
     for (int i = 1; i < n; i <<= 1) {
         for (int j = 0; j < n; j++) {
             if ((j & i) == 0) {
